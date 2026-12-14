@@ -1,6 +1,6 @@
 {
   "anncheng": {
-    "SKILL.md": "8569a665dd7ed764bed2ed59672479806ecc6cc9f5046330d5b84f59444b03ce",
+    "SKILL.md": "c83f140e87180981509580cca27c3e1db5d39f1329f374db02f2e054aa604a04",
     "agents/openai.yaml": "f7b5e3bb78b2e19ded72665304b1fa5944c17477f25206b2a110573324ecca8a",
     "references/routes.md": "b585c5016a065cceca3920b2faf1d4b2955159ff1e40e7eb2b8f0b780358a763"
   },
@@ -17,7 +17,7 @@
     "scripts/radar.py": "4f82b6d214aaf425e42702c12db00f030ef6da1d974a4b6a77fb246de0d3976d"
   },
   "super-anjie": {
-    "README.md": "19e9b4635db18445a2c3b80e45805d61efc7d7a1398b8c66312d0719ff316ede",
+    "README.md": "999368975dfad72e8b3907af6dd52026182d060ebc68a861f8c296f592c6ee2c",
     "SKILL.md": "1da5358cd3a91fe71161df40fd4acab5b45e3693eced8aa4e977be4bc9e97e29",
     "agents/openai.yaml": "ca41fac46ea89949d8923e133fc86375af248a094f617f58de78fd496a5d46bc",
     "references/decision-workflow.md": "f2c4419287e1aa648cf5d843c8f20fe99c89e1476e8d9857c5a3def8cddff3c3",

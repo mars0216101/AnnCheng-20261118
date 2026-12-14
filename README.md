@@ -2,13 +2,13 @@
 
 **程安求职工具箱 · 总入口 `$anncheng`**　说说你正在犹豫的事，或者发来一份简历、展会名单、职位截图。安姐会从你已有的材料开始，带你选公司、定岗位、准备面试或比较 Offer。
 
-[下载完整工具箱 zip](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/AnnCheng-Career-Toolkit.zip)
+[下载完整工具箱 zip](https://raw.githubusercontent.com/mars0216101/AnnCheng-20261118/main/downloads/AnnCheng-Career-Toolkit.zip)
 
 ## 第一次用
 
 把下面这段话发给电脑上的 Codex 即可。安装时可能需要允许下载或写入本机 Skill 目录。
 
-> 请从 https://github.com/mars0216101/AnnCheng 首页点击「下载完整工具箱 zip」，解压到临时目录。检查随包的 install.py 和文件清单，用 Python 3.9 或更高版本先运行 install.py --check。确认只安装或更新 anncheng、super-anjie、anncheng-ai-career-radar，保留个人文件，再运行 install.py 并检查三个工具是否都已启用。
+> 请从 https://github.com/mars0216101/AnnCheng-20261118 首页点击「下载完整工具箱 zip」，解压到临时目录。检查随包的 install.py 和文件清单，用 Python 3.9 或更高版本先运行 install.py --check。确认只安装或更新 anncheng、super-anjie、anncheng-ai-career-radar，保留个人文件，再运行 install.py 并检查三个工具是否都已启用。
 
 装好后开一个新对话，输入 **`$anncheng`**，接着写你自己的问题。可以这样说。
 
@@ -40,8 +40,8 @@
 <details>
 <summary>只下载一个工具</summary>
 
-- [超级安姐 zip](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/super-anjie-v0.2.zip)　使用 `$super-anjie`，根据 627 条资料做职业答疑、Offer 比较和决策跟踪。
-- [anncheng ai career radar zip](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/anncheng-ai-career-radar.zip)　使用 `$anncheng-ai-career-radar`，选公司与岗位、改简历、练面试。
+- [超级安姐 zip](https://raw.githubusercontent.com/mars0216101/AnnCheng-20261118/main/downloads/super-anjie-v0.2.zip)　使用 `$super-anjie`，根据 627 条资料做职业答疑、Offer 比较和决策跟踪。
+- [anncheng ai career radar zip](https://raw.githubusercontent.com/mars0216101/AnnCheng-20261118/main/downloads/anncheng-ai-career-radar.zip)　使用 `$anncheng-ai-career-radar`，选公司与岗位、改简历、练面试。
 
 独立包只含所选 Skill。解压后将对应文件夹放到 Codex 的 Skill 目录，新开对话后点名使用。需要 `$anncheng` 自动分流请装完整包。
 

@@ -6,12 +6,12 @@ v0.2 含 28 条问答和 599 条摘编，共 627 条资料。检索在本机运�
 
 ## 下载和安装
 
-[下载 v0.2 安装包](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/super-anjie-v0.2.zip)
+[下载 v0.2 安装包](https://raw.githubusercontent.com/mars0216101/AnnCheng-20261118/main/downloads/super-anjie-v0.2.zip)
 
 解压后，把整个 `super-anjie` 文件夹放到 Codex 的 `~/.codex/skills/`。如果电脑已经安装 Node.js，也可以运行下面的命令。
 
 ```sh
-npx -y skills add mars0216101/AnnCheng --skill super-anjie --agent codex -g -y
+npx -y skills add mars0216101/AnnCheng-20261118 --skill super-anjie --agent codex -g -y
 ```
 
 在新的 Codex 对话里输入 `$super-anjie`，加上你想问的问题和自己的情况。
