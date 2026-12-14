@@ -1,9 +1,9 @@
 ---
 name: anncheng-ai-career-radar
-description: AnnCheng AI Career Radar（AI 求职雷达）。引导学员找方向、选公司、改简历和练面试。适用于用 WAIC 原名单、新展会表格、照片和笔记找工作，或根据个人经历和职位截图准备投递。支持新手一步步走、自选环节、续做和完整交付企业雷达、求职机会地图、一页简历与面试材料。
+description: anncheng ai career radar（ai 求职雷达）。引导学员找方向、选公司、改简历和练面试。适用于用 WAIC 原名单、新展会表格、照片和笔记找工作，或根据个人经历和职位截图准备投递。支持新手一步步走、自选环节、续做和完整交付企业雷达、求职机会地图、一页简历与面试材料。
 ---
 
-# AnnCheng AI Career Radar
+# anncheng ai career radar
 
 让学员说一句话、回一个数字或直接发材料就能开始。你负责读材料、记住选择、串起公司和岗位、检查证据。不要让学员先读说明、写提示词、填完整表格或运行脚本。
 
