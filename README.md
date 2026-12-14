@@ -4,6 +4,16 @@
 
 [下载完整工具箱 zip](https://raw.githubusercontent.com/mars0216101/AnnCheng-20261118/main/downloads/AnnCheng-Career-Toolkit.zip)
 
+**共 5 个 Skill，1 个总入口，4 个分工不同的工具。** 学员只需记住 `$anncheng`。装好后直接说「我想找工作」，也可以从任意一步开始。
+
+| 工具 | 它接手的事 | 交付到哪里 |
+|---|---|---|
+| `anncheng` | 不知道怎么开始、需要接着做或换条件 | 选当前能用的工具，保留已确认的信息，到你指定的步骤就停 |
+| `super-anjie` | 想转行、比较 Offer、复盘选择 | 取舍和核实办法，要求跟踪才立案 |
+| `anncheng-ai-career-radar` | 有一段经历、新展商名单或岗位说明 | 公司和岗位候选，或一页简历、面试对练 |
+| `anncheng-job-board` | 要查这些公司是否在招、有哪些风险 | 招聘核对及缺口，按需交岗位表和可筛选看板 |
+| `anncheng-one-pager` | 想向业务负责人展示思路或已有方案 | 选题、业务方案和依据，或仅审稿、练答辩 |
+
 ## 第一次用
 
 把下面这段话发给电脑上的 Codex 即可。安装时可能需要允许下载或写入本机 Skill 目录。
@@ -41,11 +51,19 @@
 
 可以只做其中一步。看板文件在本地打开，包含岗位明细和核对线索。方案正文与依据分开，打印前检查是否排在一页。岗位和公司动态要回到最新原页核实，无法访问时会标明缺口。投递、联系和分享材料由你决定并完成。
 
+## 想换条件或只做一步
+
+直接说「换成这份新展商表，只考虑深圳，别做销售」「只审稿，别改简历」「不保存资料」「跳过我做完的部分」。同一对话里沿用已确认的条件，换学员重新开始。要跨对话续做，可以说「给我一段脱敏的进度摘要」，自己带到下一次。想长期保留条件，可参考[偏好示例](skills/anncheng/references/preferences.md)，另存在自己的求职项目中，避免修改安装目录。
+
+参展只说明有企业线索。看到「优先研究」，仍需确认原页是否在招和本人经历能证明什么。来源冲突或条件缺失时先补查。企业介绍不能证明个人业绩。旧版一页纸与交接文件缺少证据归属时，助手会回到原材料核对。不要直接把旧数据改名套用。
+
 ## 安装与更新
+
+在完整包根目录运行 `python3 -B skills/anncheng/scripts/list_skills.py --count` 可看包内数量。已安装后也可直接请助手从实际安装目录执行同一检查。
 
 完整包里有 [求职助手](skills/anncheng/SKILL.md)、[超级安姐](skills/super-anjie/SKILL.md)、[ai 求职雷达](skills/anncheng-ai-career-radar/SKILL.md)、[求职看板](skills/anncheng-job-board/SKILL.md) 和 [求职一页纸](skills/anncheng-one-pager/SKILL.md)。总入口会读取需要的那一项并在当前对话里继续，不需要另装 DBS。
 
-下载并解压完整包后，在含 `install.py` 的目录执行 `python3 install.py --check` 可预览，执行 `python3 install.py` 完成安装。默认装到 `~/.codex/skills/`，设置过 `CODEX_HOME` 时使用其 `skills/`。更新时下载最新版并重复安装。内容相同则跳过，同名旧版先备份到 Codex 目录下的 `anncheng-backups/`。有额外个人文件时程序会停止。安装程序只在本地运行。
+下载并解压完整包后，在含 `install.py` 的目录执行 `python3 install.py --check` 可预览，执行 `python3 install.py` 完成安装。默认装到 `~/.codex/skills/`，设置过 `CODEX_HOME` 时使用其 `skills/`。更新时下载最新版并重复安装。内容相同则跳过，确认属于已知官方旧版且内容未改动的工具，先备份到 Codex 目录下的 `anncheng-backups/` 再更新。发现同名但来源不明、改过的文件或额外个人文件时，整次更新会先停下，原目录继续有效。只忽略 Finder 生成的 .DS_Store 文件。安装程序只在本地运行。
 
 已装旧版的学员请重新下载完整包，用安装程序升级，打开新对话即可用新增的看板和一页纸。程序会备份并停用未改动的旧入口。若提示已有同名工具，请保留原目录，避免手动覆盖。部分电脑会把大小写不同的文件夹当作同一个。
 

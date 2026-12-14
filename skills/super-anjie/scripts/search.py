@@ -13,7 +13,9 @@ from pathlib import Path
 
 REFERENCES = Path(__file__).resolve().parents[1] / "references"
 FILES = ("qa.jsonl", "evidence.jsonl")
-FILLERS = set("请问 怎么 如何 什么 为什么 能不能 该不该 要不要 哪些 应该 可以 这个 那个 为什么 是否 有没有 我想 怎样 帮我 看看 具体 建议 现在 需要 怎么办".split())
+# A shared question ending ("怎么选") carries no subject information.
+GENERIC = re.compile(r"怎么选(?:择)?|如何选(?:择)?|怎样选(?:择)?|应该选|该选哪|哪个更好|选哪个好|二选一|哪个好")
+FILLERS = set("请问 怎么 如何 什么 为什么 能不能 该不该 要不要 哪些 应该 可以 这个 那个 为什么 是否 有没有 我想 怎样 帮我 看看 具体 建议 现在 需要 怎么办 两个 两份 哪个 哪家 更好".split())
 TASK_FOCUS = ("简历", "面试", "竞聘", "总助", "出海", "采购", "半导体设备", "evtol", "志愿填报")
 
 
@@ -42,6 +44,7 @@ def read_cards():
 
 
 def search_terms(text):
+    text = GENERIC.sub(" ", text)
     tokens = set()
     for run in re.findall(r"[\u3400-\u9fff]+|[a-z][a-z0-9-]+", unicodedata.normalize("NFKC", text).casefold()):
         if run[0].isascii():
@@ -64,7 +67,7 @@ def find_matches(cards, question, limit):
         names = [card["title"], *card["aliases"]]
         labels = search_terms(" ".join(names)) & wanted
         content = search_terms(" ".join([card["method"], card.get("context", ""), *card["checks"]])) & wanted
-        exact = {alias for alias in aliases if len(alias) >= 2 and alias in query}
+        exact = {alias for alias in aliases if len(alias) >= 2 and alias in query and not GENERIC.fullmatch(alias) and alias not in FILLERS}
         title = normalize(card["title"])
         priority = 21 * sum(term in title or term in exact for term in focus)
         if resume_edit and "简历" in title:

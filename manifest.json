@@ -1,45 +1,48 @@
 {
   "anncheng": {
-    "SKILL.md": "c1676289402cdcaf1ad293392a563b43ab351ac1f44f13f50efeca6ea810443a",
+    "SKILL.md": "a3392fb8f58256dfe77dd4ce0814da7c4ffeb0844aa4d132b5e0dd386cd1b165",
     "agents/openai.yaml": "0a239068af37e51beccf605ef7ff1321d8a3216842965262f84852b7310c4b4d",
-    "references/routes.md": "8cbe7fe1680a9b0b6ecaa6459b9face2a99ba288e5aaa4c4118415341cf95455"
+    "references/preferences.md": "e2df6d6af4f8dc65520832c340627d5ef845c7043b7f43787d8db9945bb1c704",
+    "references/registry.json": "44cc255a98452bec1d0454ce2a8d3b3d4e5b603879a93b836c4e66190f94b3b5",
+    "references/routes.md": "7b8c52248e74bde3436eea8c30b9044f2c4250a9ca87d679e458100371eca6fd",
+    "scripts/list_skills.py": "d725f48b4fdd6d16ba45cacaadca2ef4837c2c6930df520c15cff81699af74ba"
   },
   "anncheng-ai-career-radar": {
-    "SKILL.md": "6f8f2af076f1e63be0e18db17099a9c6643af980972955cf611b2511ebc78c63",
+    "SKILL.md": "2649ebbfd1b64fbb2f7ff2cd820110a131408116194213cac7f805bf918e1b66",
     "agents/openai.yaml": "dc238bc9cbb0d70599ea38cff36cd1254f04659b4413b35ee7033d403e3098a0",
-    "assets/example-case.json": "d62a65b7e06a71ac15d31ad663d39b2ed338fcd30a74260493839041d89b2cfa",
+    "assets/example-case.json": "2fde8ad33a8e25a8893a394adbba7bdfba5ae8bfe0183510101ba663f9892945",
     "assets/waic-2026.json": "5d57d188090b909ba7edbf662f29ff42c8a4ece990bf76d028ccecbe5f8619e0",
     "references/application.md": "b06f4c7f7f26a34087c8d89a8078ae00aa71865aaef30cdea00e322ca5df516e",
-    "references/handoff.md": "3f6e2d5f7dfd93200c71df496abc8fd1df53370323d7a40fb6bc416d015ae758",
+    "references/handoff.md": "db996181544dcc0781753eb506017f0a39e096831df7f79595ca3f02b30fed67",
     "references/radar.md": "e47d86896a5c5e6d43f5f586cbcbb35bec392daa771b95bc3f9616f0071b83a5",
     "references/waic.md": "5d4cc782ec86aaa16c74257530e00d52c436f9883bd014dee0a6dbeb2722ee8f",
-    "scripts/check_chain.py": "4cb0c2f50f65fce1f583e38f878f4ca53c20746b2f5cd12b05dc1ff19e7b5f23",
+    "scripts/check_chain.py": "29c07a318f7303ab04940ddb4342f5b773e3f6adc63b592ead5087529a9d6956",
     "scripts/radar.py": "4f82b6d214aaf425e42702c12db00f030ef6da1d974a4b6a77fb246de0d3976d"
   },
   "anncheng-job-board": {
-    "SKILL.md": "073ac847ad9f7aac1808d3247956bef9212b4dad724923c24b594a34ee2f65bd",
+    "SKILL.md": "dadc8411f1f8e90840c30d731cc01c6e5f8483e8fe63fb7df8f5bdb12ca45e0a",
     "agents/openai.yaml": "3a43d8f7688a47e138bb6a0e305009dd618d357ad2dd4f25a57fbf0b5cff3c54",
     "assets/blank.json": "d614e71b3ff622347fddc39cc63b730c479de6b768cfcc2c6a21c731a6d45b7b",
     "assets/board.html": "e5ce914175ca0c72ae0a11c0d02bf25e98691078f6dd114f179cfc556658205c",
-    "references/export.md": "e2e758b22986b4da2a72e041b2ab7d06de2777a12c2718453431ed6c7154a848",
+    "references/export.md": "fc2d82fd86fc02dba057274e9da6d009fcb097d9f127e3768e424d7062ac0f7a",
     "references/research.md": "c0683fdc53e9eddd5b8e4a60f93db4142d5c084ad28fa72b9aa7f5270b421363",
-    "scripts/board.py": "27dad644ec0e9bd988e2aa76117cbc8db2af1e1a6331e04c803e983e00043b90"
+    "scripts/board.py": "db1d438f707280df5140be9122dcdd51a55c05bd5d4516dbc37c34ee3dbb5923"
   },
   "anncheng-one-pager": {
-    "SKILL.md": "01ca99dcbc71cee0767926fff21e02a2624da02ae727dc55db886345f04333bd",
+    "SKILL.md": "dffaccca68472dfb04ee2d53d84cfa729b65ec9a017bb90a57c65669e65eddb2",
     "agents/openai.yaml": "5cc89b7ede730f25687daf522177957f0843685ae68eb62d68d53ab72d1394b4",
-    "assets/blank.json": "626d2d9061e6d24cab5455d30565b0d0152b83df5fc9057dd23879789395f931",
-    "references/review.md": "d0b730ddda79363758dc569fd75e0733f5af555b01fa7b45e4afb0dd7610ca63",
-    "scripts/brief.py": "e9c99a6f10fda726739f03c8b30e13ba25d9ab06aa9b61ad294739f923151636"
+    "assets/blank.json": "fd63beab44dbd9b128259862d84ac7ef16d3b44d3b122cec0be0a94090758029",
+    "references/review.md": "9fc5bfa6878da392e29f2c660ce9b82ce4ffafe498e79431297a2c4e69fdeffb",
+    "scripts/brief.py": "ab78d5a728f812748a76fd1f62227de3072b9fd8c1691f098268abb75665d6a4"
   },
   "super-anjie": {
     "README.md": "999368975dfad72e8b3907af6dd52026182d060ebc68a861f8c296f592c6ee2c",
-    "SKILL.md": "1da5358cd3a91fe71161df40fd4acab5b45e3693eced8aa4e977be4bc9e97e29",
+    "SKILL.md": "75831b17441e239ccfe9ed5d537b2a337489505dcfa1dbd18e9efbafc300f05e",
     "agents/openai.yaml": "ca41fac46ea89949d8923e133fc86375af248a094f617f58de78fd496a5d46bc",
     "references/decision-workflow.md": "f2c4419287e1aa648cf5d843c8f20fe99c89e1476e8d9857c5a3def8cddff3c3",
     "references/evidence.jsonl": "bca3257990edd41e27c850d7381e8a0b9242ca15d917ae7a9d55cd1a3326b6e7",
     "references/qa.jsonl": "1afbce243101e9cc3e1da5001a871240ad6794d81da2218eb9581c666834b5ed",
     "scripts/build_evidence.py": "f1b27a4d30d2d4abb6a6598eaae3a6e5a187e8d7ea631b720969f31a7d80561f",
-    "scripts/search.py": "22b0fc7a51b25b860270cddb4fc7f573c0a698cf7a94c06366bcfee3b2b010cd"
+    "scripts/search.py": "3c8b8432d922c2ab926a1803013a6c2caa45860fed656077101f75ce7f55f832"
   }
 }

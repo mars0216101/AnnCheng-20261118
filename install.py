@@ -14,6 +14,22 @@ PREVIOUS = {'SKILL.md': 'd04161276360ba5e77033c5b924f1f6aef700ae7829f4be2c427593
 
 UPPER_RELEASE = {'SKILL.md': '2523d721d5584f785dcf058a8b9514b28e22b0d3c048d032827dc618f0d98005', 'agents/openai.yaml': '22d522fe3a766769fa1769f5c79599fc4392607f6eaa9e7da4d2141959243dd0', 'references/routes.md': '2e9f3a97313405cc09f39bb818ab5e3d0adfc58df26e0dcae5148d067be2c16f'}
 
+# Content IDs of the previously released folders, independent of spelling in SKILL.md.
+KNOWN = {'anncheng': ['8854ef20c4e583f602ec83d9401525e2b5a8aefc36567bc49d11fbb26b480004',
+              'e54e8cf9e68280b06722d26f682c6975e8f4f3be7488803c894de2761732a509'],
+ 'anncheng-ai-career-radar': ['dcbf7b8deedf462d09fa48ca73962fae86430f877c37a8e0d5c0fdcea776b558',
+                              '17a1c7523aabd6706884af60d765d2696d29b55261551c5944b93f155a23ca58'],
+ 'anncheng-job-board': ['c9096eef411c1120ab13d97c53ce50fc96893e601dce4dfad7acb9e08e8a6681'],
+ 'anncheng-one-pager': ['30bdde797bf5fa02bb6a7eb7bfad83bad9df56c87a246dc67133df4ab029a178'],
+ 'super-anjie': ['1678ef64511c7bd35eb96e6f1767520f41a6c51364998ac6f8162ccd8e6b4d84',
+                 '000ebc770ef600aca6bb9f88f5fa8cbeacb9122aaad0d21a406fa27e1516c493']}
+
+
+def fingerprint(hashes):
+    data = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
 def files(path):
     if path.is_symlink() or not path.is_dir():
         raise ValueError(f'需要普通文件夹，未改动 {path}')
@@ -21,14 +37,14 @@ def files(path):
     for item in sorted(path.rglob('*')):
         if item.is_symlink() or not (item.is_dir() or item.is_file()):
             raise ValueError(f'请先核对特殊文件 {item}')
-        if item.is_file():
+        if item.is_file() and item.name != ".DS_Store":
             result[item.relative_to(path).as_posix()] = hashlib.sha256(item.read_bytes()).hexdigest()
     return result
 
 def install(home, dry_run):
     src = ROOT / 'skills'
     manifest = json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))
-    if set(manifest) != set(NAMES):
+    if not isinstance(manifest,dict) or set(manifest) != set(NAMES):
         raise ValueError('请下载完整的 anncheng 求职工具箱。')
     target = home / 'skills'
     backups = home / 'anncheng-backups'
@@ -57,16 +73,14 @@ def install(home, dry_run):
         # A verified previous release is moved aside before the new name is installed.
         upgrading = name == 'anncheng' and upper is not None
         old = files(dest) if not upgrading and dest.exists() else None
-        if name == 'anncheng' and old is not None and old != manifest[name]:
-            if ('references/routes.md' not in old or 'SKILL.md' not in old or
-                    'anncheng 程安求职助手' not in (dest/'SKILL.md').read_text(encoding='utf-8')[:500]):
-                raise ValueError(f'已有同名工具，已保留原件。请勿手动覆盖 {dest}')
-        if old is not None and old != manifest[name]:
-            if 'SKILL.md' not in old or ('\nname: '+name+'\n') not in (dest/'SKILL.md').read_text(encoding='utf-8')[:300]:
-                raise ValueError(f'已有同名的其他目录，未覆盖 {dest}')
-            extra = [k for k in old if k not in manifest[name] and Path(k).name!='.DS_Store' and '__pycache__' not in Path(k).parts]
-            if extra:
-                raise ValueError(f'{dest} 含额外文件，未覆盖。请先将自己的资料另存到其他目录。')
+        if old is not None and old != manifest[name] and fingerprint(old) not in KNOWN.get(name, ()):
+            different = sorted(k for k in set(old) | set(manifest[name])
+                               if old.get(k) != manifest[name].get(k))
+            raise ValueError(
+                f"{name} 可能改过、文件不完整或属于同名工具。已停止整次更新，原目录仍生效。"
+                f"与新版不同的文件包括 {', '.join(different[:6])}。"
+                f"请先把 {dest} 另存并对比。把个人偏好保存在自己的求职项目中，"
+                "需要保留的定制逻辑确认迁移后再升级。不要直接覆盖或删除。")
         if old != manifest[name]:
             change[name] = old
         print(name, '将先备份再更新' if upgrading else '已是本版' if old == manifest[name] else '将新装' if old is None else '将先备份再更新')
@@ -84,7 +98,7 @@ def install(home, dry_run):
     with tempfile.TemporaryDirectory(prefix='.anncheng-stage-',dir=home) as tmp:
         stage = Path(tmp)
         for name in change:
-            shutil.copytree(src/name,stage/name)
+            shutil.copytree(src/name,stage/name,ignore=shutil.ignore_patterns(".DS_Store"))
             if files(stage/name) != manifest[name]:
                 raise ValueError(f'复制核验失败 {name}')
         saved = None
