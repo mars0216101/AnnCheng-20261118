@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>anncheng · 求职看板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#162d43;font:15px/1.65 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}main{max-width:1160px;margin:auto;padding:32px 5vw 68px}header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:750}small,dt,footer{color:#4b6274}h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:20px 0 4px}h2{font-size:19px;margin:24px 0 10px}h3{font-size:19px;line-height:1.42;margin:12px 0 4px}p{margin:5px 0 12px}
+#chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:#3b5369;border-radius:14px;overflow:hidden;margin:18px 0 26px;color:white}#chain>div{padding:15px 19px;background:#15334b}#chain b{font-size:24px;display:block}#chain span{display:block;height:5px;background:#63d5b0;border-radius:4px;margin:8px 0}#chain small{color:#d9e8f2}
+.controls{align-items:end;justify-content:start;padding:17px 0;border-block:1px solid #d4dfe5}label{flex:1;min-width:120px;font-size:13px;color:#39526b}select,button{display:block;padding:10px;border:1px solid #c3d1dc;border-radius:7px;color:#18354a;background:white;font:inherit;font-size:15px;margin-top:4px}select{width:100%}button,a,summary{cursor:pointer}button{background:#14354c;color:white;padding-inline:20px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:18px}article,aside{background:#fff;padding:21px;border:1px solid #dce5ea;border-radius:14px;min-width:0}
+.tag{font-size:13px;background:#e7edf2;color:#475f74;border-radius:5px;padding:4px 9px;font-weight:650}.g0{color:#096747;background:#def6ea}.g1{color:#804a0e;background:#fff0d3}dl{display:grid;grid-template-columns:6em 1fr;margin:14px 0;gap:5px 10px}dt{font-size:13px;padding-top:2px}dd{margin:0;white-space:pre-wrap}summary,a{color:#065b83;font-weight:600}details{border-top:1px solid #e2e9ee;padding:11px 0}a{display:inline-block;text-underline-offset:4px;margin-right:14px}footer{margin-top:20px;font-size:13px}#unlisted{margin-top:22px}#unlisted:empty{display:none}#empty{grid-column:1/-1;padding:32px;text-align:center}#count{font-size:16px;color:#176047}#date{font-size:14px}
+@media(max-width:560px){main{padding:18px 15px 34px}#chain{grid-template-columns:1fr 1fr}article,aside{padding:16px}.controls{gap:8px}dl{grid-template-columns:5.5em 1fr}}@media print{body{background:white}main{padding:0}.controls{display:none}article{break-inside:avoid}}
+</style>
+<main><header><span class="brand">anncheng</span><span id="date"></span></header>
+<h1>求职看板</h1><p id="intro"></p><div id="chain" aria-label="产业链公司分布"></div>
+<div class="controls"><label>城市<select id="city"></select></label><label>岗位类型<select id="type"></select></label><label>建议分组<select id="group"></select></label><button id="reset">清空筛选</button></div>
+<div class="row"><h2>岗位清单</h2><strong id="count" aria-live="polite"></strong></div>
+<section id="cards"></section><aside id="unlisted"></aside>
+<footer>优先研究表示值得进一步核实。打开招聘原页检查最新状态后再决定是否投递。仅在本地查看，转发前检查隐私。</footer></main>
+<script id="source" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('source').textContent);
+const firms=new Map(data.companies.map(c=>[c.公司全称,c]));
+const groups=['优先研究','补充确认','暂不匹配'];
+function add(p,t,v,cls){const e=document.createElement(t);if(v!==undefined)e.textContent=v;if(cls)e.className=cls;p.append(e);return e}
+function list(p,obj,keys){const dl=add(p,'dl');for(const k of keys){add(dl,'dt',k);add(dl,'dd',obj[k]||'待核验')}}
+function details(p,label){const el=add(p,'details');add(el,'summary',label);return el}
+function company(p,c){list(p,c,Object.keys(c).filter(k=>!['公司全称','未列岗位原因'].includes(k)))}
+$('date').textContent='核验日  '+data.day;
+$('intro').textContent=(data.topic?data.topic+' · ':'')+'研究了 '+firms.size+' 家公司。下图随筛选显示有对应岗位的公司。';
+const filters=[['city','城市'],['type','岗位类型'],['group','建议分组']];
+for (const [id,key] of filters){
+  const el=$(id);el.add(new Option('全部',''));
+  for(const val of new Set(data.jobs.map(j=>j[key])))el.add(new Option(val,val));
+  el.addEventListener('change',show);
+}
+function card(j){
+  const c=firms.get(j.公司全称),a=add($('cards'),'article'),r=add(a,'div',undefined,'row');
+  add(r,'span',j.建议分组,'tag g'+groups.indexOf(j.建议分组));add(r,'small',j.在招状态+' · '+j.城市);
+  add(a,'h3',j.岗位名称);add(a,'p',j.公司全称+' · '+c.产业链环节);
+  list(a,{...j,...c},['产品与客户','薪资原文','必须满足','简历证据','能力缺口','待确认条件','理由']);
+  list(details(a,'展开岗位条件'),j,['岗位类型','招聘类型','职责','学历','专业','经验','语言','优先考虑','硬条件']);
+  company(details(a,'展开公司、团队与风险来源'),c);
+  if(!j.来源.length)add(a,'small','招聘原页与查询日期待核验');
+  j.来源.forEach((s,i)=>{
+    const line=add(a,'div');
+    if(s.链接){const link=add(line,'a','招聘原页 '+(i+1)+' ↗');link.href=s.链接;link.target='_blank';link.rel='noopener noreferrer'}
+    else add(line,'span','链接待核验 · ');
+    add(line,'small',s.状态+' · '+(s.查询日期||'日期待核验'));
+    if(s.原文)add(add(line,'div'),'small',s.原文);
+  });
+}
+function show(){
+  const jobs=data.jobs.filter(j=>filters.every(([id,k])=>!$(id).value||j[k]===$(id).value));
+  const names=[...new Set(jobs.map(j=>j.公司全称))];
+  $('count').textContent=names.length+' 家公司 · '+jobs.length+' 条岗位';
+  $('chain').replaceChildren();$('cards').replaceChildren();
+  for(const k of ['上游','中游','下游','待核验']){
+    const matches=names.filter(n=>firms.get(n).产业链环节===k);
+    if(k==='待核验'&&!matches.length)continue;
+    const box=add($('chain'),'div',k);add(box,'b',matches.length+' 家');
+    add(box,'span').style.width=(100*matches.length/(names.length||1))+'%';
+    add(box,'small',matches.slice(0,3).join('、')+(matches.length>3?' 等':''));
+  }
+  jobs.forEach(card);
+  if(!jobs.length)add($('cards'),'article',data.jobs.length?'没有符合这组筛选条件的岗位。可清空筛选。':'本轮未找到具体岗位，先看下面的公司研究。').id='empty';
+}
+$('reset').onclick=()=>{for(const [id] of filters)$(id).value='';show()};
+const other=data.companies.filter(c=>!data.jobs.some(j=>j.公司全称===c.公司全称));
+if(other.length){
+  add($('unlisted'),'h2','未列岗位的公司 · '+other.length+' 家');
+  add($('unlisted'),'p','独立保留，不参与上方岗位筛选。');
+  for (const c of other)company(details($('unlisted'),c.公司全称+' · '+c.未列岗位原因),c)
+}
+show();
+</script></html>

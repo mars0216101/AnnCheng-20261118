@@ -1,8 +1,8 @@
 {
   "anncheng": {
-    "SKILL.md": "c83f140e87180981509580cca27c3e1db5d39f1329f374db02f2e054aa604a04",
-    "agents/openai.yaml": "f7b5e3bb78b2e19ded72665304b1fa5944c17477f25206b2a110573324ecca8a",
-    "references/routes.md": "b585c5016a065cceca3920b2faf1d4b2955159ff1e40e7eb2b8f0b780358a763"
+    "SKILL.md": "c1676289402cdcaf1ad293392a563b43ab351ac1f44f13f50efeca6ea810443a",
+    "agents/openai.yaml": "0a239068af37e51beccf605ef7ff1321d8a3216842965262f84852b7310c4b4d",
+    "references/routes.md": "8cbe7fe1680a9b0b6ecaa6459b9face2a99ba288e5aaa4c4118415341cf95455"
   },
   "anncheng-ai-career-radar": {
     "SKILL.md": "6f8f2af076f1e63be0e18db17099a9c6643af980972955cf611b2511ebc78c63",
@@ -15,6 +15,22 @@
     "references/waic.md": "5d4cc782ec86aaa16c74257530e00d52c436f9883bd014dee0a6dbeb2722ee8f",
     "scripts/check_chain.py": "4cb0c2f50f65fce1f583e38f878f4ca53c20746b2f5cd12b05dc1ff19e7b5f23",
     "scripts/radar.py": "4f82b6d214aaf425e42702c12db00f030ef6da1d974a4b6a77fb246de0d3976d"
+  },
+  "anncheng-job-board": {
+    "SKILL.md": "073ac847ad9f7aac1808d3247956bef9212b4dad724923c24b594a34ee2f65bd",
+    "agents/openai.yaml": "3a43d8f7688a47e138bb6a0e305009dd618d357ad2dd4f25a57fbf0b5cff3c54",
+    "assets/blank.json": "d614e71b3ff622347fddc39cc63b730c479de6b768cfcc2c6a21c731a6d45b7b",
+    "assets/board.html": "e5ce914175ca0c72ae0a11c0d02bf25e98691078f6dd114f179cfc556658205c",
+    "references/export.md": "e2e758b22986b4da2a72e041b2ab7d06de2777a12c2718453431ed6c7154a848",
+    "references/research.md": "c0683fdc53e9eddd5b8e4a60f93db4142d5c084ad28fa72b9aa7f5270b421363",
+    "scripts/board.py": "27dad644ec0e9bd988e2aa76117cbc8db2af1e1a6331e04c803e983e00043b90"
+  },
+  "anncheng-one-pager": {
+    "SKILL.md": "01ca99dcbc71cee0767926fff21e02a2624da02ae727dc55db886345f04333bd",
+    "agents/openai.yaml": "5cc89b7ede730f25687daf522177957f0843685ae68eb62d68d53ab72d1394b4",
+    "assets/blank.json": "626d2d9061e6d24cab5455d30565b0d0152b83df5fc9057dd23879789395f931",
+    "references/review.md": "d0b730ddda79363758dc569fd75e0733f5af555b01fa7b45e4afb0dd7610ca63",
+    "scripts/brief.py": "e9c99a6f10fda726739f03c8b30e13ba25d9ab06aa9b61ad294739f923151636"
   },
   "super-anjie": {
     "README.md": "999368975dfad72e8b3907af6dd52026182d060ebc68a861f8c296f592c6ee2c",

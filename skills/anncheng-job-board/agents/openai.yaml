@@ -1,0 +1,4 @@
+interface:
+  display_name: "anncheng 求职看板"
+  short_description: "从简历核对到公司研究、在招岗位明细和可筛选的离线看板"
+  default_prompt: "用 $anncheng-job-board 从我这份脱敏简历开始，带我核对目标公司和招聘岗位，做一份可筛选的求职看板。"

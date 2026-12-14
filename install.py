@@ -1,4 +1,4 @@
-"""Install or update only the three bundled anncheng skills. Python 3.9+."""
+"""Install or update only the five bundled anncheng skills. Python 3.9+."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-NAMES = ('super-anjie', 'anncheng-ai-career-radar', 'anncheng')
+NAMES = ('super-anjie', 'anncheng-ai-career-radar', 'anncheng-job-board', 'anncheng-one-pager', 'anncheng')
 
 PREVIOUS = {'SKILL.md': 'd04161276360ba5e77033c5b924f1f6aef700ae7829f4be2c427593b66a515f2', 'agents/openai.yaml': '77fb03e7869cd36f5db82bbfba10ae18aaef3e07b1028b892a7c15d27d6acae7', 'references/routes.md': '2240d873ff5168eaf03876e2a63cf647c57b4c49d5c7e45c0bcdc102a7158122'}
 
@@ -122,7 +122,7 @@ def install(home, dry_run):
             for name in reversed(moved):
                 (saved/name).rename(target/name)
             raise
-    print('三个工具均已核对。打开 Codex 新对话，输入 $anncheng 和你的问题。')
+    print('五个工具均已核对。打开 Codex 新对话，输入 $anncheng 和你的问题。')
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)

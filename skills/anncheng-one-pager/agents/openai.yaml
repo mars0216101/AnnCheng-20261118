@@ -1,0 +1,4 @@
+interface:
+  display_name: "anncheng 求职一页纸"
+  short_description: "研究目标公司和客户，写给业务负责人的一页方案，再练面试和沟通"
+  default_prompt: "用 $anncheng-one-pager 帮我为目标岗位准备一页业务方案。先看我的材料，带我核对第一步。"
