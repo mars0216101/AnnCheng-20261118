@@ -1,4 +1,0 @@
-interface:
-  display_name: "AnnCheng · 程安求职助手"
-  short_description: "说一句你的求职问题，带你选公司、定岗位、准备面试或比较录用机会"
-  default_prompt: "用 $anjie 从我的情况出发，一步步帮我找到适合的公司和岗位。"

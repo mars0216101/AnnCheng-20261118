@@ -8,7 +8,9 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-NAMES = ('super-anjie', 'anncheng-ai-career-radar', 'anjie')
+NAMES = ('super-anjie', 'anncheng-ai-career-radar', 'AnnCheng')
+
+PREVIOUS = {'SKILL.md': 'd04161276360ba5e77033c5b924f1f6aef700ae7829f4be2c427593b66a515f2', 'agents/openai.yaml': '77fb03e7869cd36f5db82bbfba10ae18aaef3e07b1028b892a7c15d27d6acae7', 'references/routes.md': '2240d873ff5168eaf03876e2a63cf647c57b4c49d5c7e45c0bcdc102a7158122'}
 
 def files(path):
     if path.is_symlink() or not path.is_dir():
@@ -41,6 +43,10 @@ def install(home, dry_run):
         if dest.is_symlink():
             raise ValueError(f'现有目录是符号链接，请先核对 {dest}')
         old = files(dest) if dest.exists() else None
+        if name == 'AnnCheng' and old is not None and old != manifest[name]:
+            if ('references/routes.md' not in old or 'SKILL.md' not in old or
+                    'AnnCheng 程安求职助手' not in (dest/'SKILL.md').read_text(encoding='utf-8')[:500]):
+                raise ValueError(f'已有同名工具，已保留原件。请勿手动覆盖 {dest}')
         if old is not None and old != manifest[name]:
             if 'SKILL.md' not in old or ('\nname: '+name+'\n') not in (dest/'SKILL.md').read_text(encoding='utf-8')[:300]:
                 raise ValueError(f'已有同名的其他目录，未覆盖 {dest}')
@@ -50,17 +56,25 @@ def install(home, dry_run):
         if old != manifest[name]:
             change[name] = old
         print(name, '已是本版' if old == manifest[name] else '将新装' if old is None else '将先备份再更新')
-    if dry_run or not change:
+    legacy = target / 'anjie'
+    retire = False
+    if legacy.exists() or legacy.is_symlink():
+        if not legacy.is_symlink() and legacy.is_dir() and files(legacy) == PREVIOUS:
+            retire = True
+            print('将备份并停用上版求职助手。')
+        else:
+            print('保留本地其他版本的旧入口。')
+    if dry_run or not (change or retire):
         return
     target.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='.anjie-stage-',dir=home) as tmp:
+    with tempfile.TemporaryDirectory(prefix='.anncheng-stage-',dir=home) as tmp:
         stage = Path(tmp)
         for name in change:
             shutil.copytree(src/name,stage/name)
             if files(stage/name) != manifest[name]:
                 raise ValueError(f'复制核验失败 {name}')
         saved = None
-        if any(old is not None for old in change.values()):
+        if retire or any(old is not None for old in change.values()):
             backups.mkdir(exist_ok=True)
             saved = Path(tempfile.mkdtemp(dir=backups,prefix='before-'))
             print('旧版备份',saved)
@@ -75,6 +89,11 @@ def install(home, dry_run):
                     moved.append(name)
                 (stage/name).rename(dest)
                 created.append(name)
+            if retire:
+                if files(legacy) != PREVIOUS:
+                    raise ValueError('旧入口刚刚发生变化，停止升级。')
+                legacy.rename(saved/legacy.name)
+                moved.append(legacy.name)
             for name in NAMES:
                 if files(target/name) != manifest[name]:
                     raise ValueError(f'安装后核验失败 {name}')
@@ -84,7 +103,7 @@ def install(home, dry_run):
             for name in reversed(moved):
                 (saved/name).rename(target/name)
             raise
-    print('三个 Skill 均已核对。打开 Codex 新对话，输入 $anjie 和你的问题。')
+    print('三个 Skill 均已核对。打开 Codex 新对话，输入 $AnnCheng 和你的问题。')
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
