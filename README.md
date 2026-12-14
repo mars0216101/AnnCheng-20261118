@@ -1,23 +1,46 @@
-# AnnCheng 求职技能集合
+# AnnCheng
 
-## AnnCheng AI Career Radar
+**程安求职工具箱**　说说你正在犹豫的事，或者发来一份简历、展会名单、职位截图。安姐会从你已有的材料开始，带你选公司、定岗位、准备面试或比较 Offer。
 
-从一段经历或一份展商名单开始，选出值得研究的公司和岗位。选定方向后，还可以对照职位要求改简历、做复审、练面试。
+[下载完整工具箱 ZIP](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/AnnCheng-Career-Toolkit.zip)
 
-[下载 AnnCheng AI Career Radar 完整版 ZIP](https://raw.githubusercontent.com/mars0216101/AnnCheng-job-search-skills/main/downloads/anncheng-ai-career-radar.zip) · [查看 Skill](skills/anncheng-ai-career-radar/SKILL.md)
+## 第一次用
 
-解压后，将整个 `anncheng-ai-career-radar` 文件夹放到 `~/.codex/skills/`。打开 Codex 新对话，输入下面这句话就能开始。
+把下面这段话发给电脑上的 Codex 即可。安装时可能需要允许下载或写入本机 Skill 目录。
 
-> 用 $anncheng-ai-career-radar 从头带我做，一次问我一个问题，帮我找出目标公司和岗位。
+> 请从 https://github.com/mars0216101/AnnCheng 下载完整工具箱 AnnCheng-Career-Toolkit.zip，解压到临时目录。检查随包的 install.py 和文件清单，确认只涉及 anjie、super-anjie、anncheng-ai-career-radar 后，用 Python 3.9 或更高版本运行 install.py，核对这三个 Skill 都已装好。
 
-你也可以直接发简历、职位截图或新展会资料，随时跳过或切换步骤。内置 WAIC 2026 历史展商资料，按完整名称整理为 936 组。参展记录只能帮助发现企业，当前招聘情况需另行核实。发材料前可以遮住联系方式。
+装好后开一个新对话，输入 **`$anjie`**，接着写你自己的问题。可以这样说。
 
-## 超级安姐
+> $anjie 我做了三年外贸跟单，想进智能硬件行业，不想做销售。请一次问我一个问题，帮我找出值得优先了解的公司和岗位。
 
-**超级安姐**用 627 条程安第二大脑资料回答求职、转行、职场和 Offer 问题。
+说「只看深圳」「换成这份新展商表」「就这家，练一道面试题」都可以。你不必重复刚才说过的情况。发材料前可遮住姓名和联系方式。
 
-[下载超级安姐完整版 ZIP](https://raw.githubusercontent.com/mars0216101/AnnCheng-job-search-skills/main/downloads/super-anjie-v0.2.zip)
+## 安姐怎么帮你
 
-解压后，把整个 `super-anjie` 文件夹放到 Codex 的 `~/.codex/skills/`。打开新对话，输入 `$super-anjie`，再写你的问题。
+| 你的问题 | 工具箱会做什么 |
+|---|---|
+| 我不确定要不要转行 | 从你的经历和现实限制出发，找出最影响选择的条件 |
+| 我有一份展商名单，哪些公司适合我 | 把公司与岗位配在一起，指出匹配证据、信息缺口和下一步 |
+| 我想投这份工作 | 对照岗位要求梳理经历、复审简历，或一次练一道面试题 |
+| 两份 Offer 怎么选 | 比较工作内容、发展机会和代价。明确说「帮我立案」后才开始持续跟踪 |
 
-平时直接问，比如「这份机器人销售 Offer 值不值得去？」想跟踪这个决定时，接着说「帮我立案」。结果出来后，用同一个入口回填和复盘。
+内置 WAIC 2026 历史展商资料，按完整名称整理为 936 组。参展不代表在招。查当前岗位要核对招聘原页。也可以直接提供新展会资料。
+
+## 安装与更新
+
+完整包里有 [求职助手](skills/anjie/SKILL.md)、[超级安姐](skills/super-anjie/SKILL.md) 和 [AI 求职雷达](skills/anncheng-ai-career-radar/SKILL.md)。总入口会读取需要的那一项并在当前对话里继续，不需要另装 DBS。
+
+下载并解压完整包后，在含 `install.py` 的目录执行 `python3 install.py --check` 可预览，执行 `python3 install.py` 完成安装。默认装到 `~/.codex/skills/`，设置过 `CODEX_HOME` 时使用其 `skills/`。更新时下载最新版并重复安装。内容相同则跳过，同名旧版先备份到 Codex 目录下的 `anncheng-backups/`。有额外个人文件时程序会停止。安装程序只在本地运行。
+
+也可以把解压后 `skills/` 里的三个文件夹并排放入 Codex 的 Skill 目录。请保留原文件夹名。读取 XLSX 需要 Python 的 openpyxl 库，或将表格另存为 CSV。
+
+<details>
+<summary>只下载某一个 Skill</summary>
+
+- [超级安姐 ZIP](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/super-anjie-v0.2.zip)　使用 `$super-anjie`，根据 627 条资料做职业答疑、Offer 比较和决策跟踪。
+- [AnnCheng AI Career Radar ZIP](https://raw.githubusercontent.com/mars0216101/AnnCheng/main/downloads/anncheng-ai-career-radar.zip)　使用 `$anncheng-ai-career-radar`，选公司与岗位、改简历、练面试。
+
+独立包只含所选 Skill。解压后将对应文件夹放到 Codex 的 Skill 目录，新开对话后点名使用。需要 `$anjie` 自动分流请装完整包。
+
+</details>

@@ -1,0 +1,29 @@
+{
+  "anjie": {
+    "SKILL.md": "d04161276360ba5e77033c5b924f1f6aef700ae7829f4be2c427593b66a515f2",
+    "agents/openai.yaml": "77fb03e7869cd36f5db82bbfba10ae18aaef3e07b1028b892a7c15d27d6acae7",
+    "references/routes.md": "2240d873ff5168eaf03876e2a63cf647c57b4c49d5c7e45c0bcdc102a7158122"
+  },
+  "super-anjie": {
+    "README.md": "76f7f19e9309c98737d42ad61a55e17d858a2c3e5a479f47df8bcb0ceb6b8ef3",
+    "SKILL.md": "1da5358cd3a91fe71161df40fd4acab5b45e3693eced8aa4e977be4bc9e97e29",
+    "agents/openai.yaml": "ca41fac46ea89949d8923e133fc86375af248a094f617f58de78fd496a5d46bc",
+    "references/decision-workflow.md": "f2c4419287e1aa648cf5d843c8f20fe99c89e1476e8d9857c5a3def8cddff3c3",
+    "references/evidence.jsonl": "bca3257990edd41e27c850d7381e8a0b9242ca15d917ae7a9d55cd1a3326b6e7",
+    "references/qa.jsonl": "1afbce243101e9cc3e1da5001a871240ad6794d81da2218eb9581c666834b5ed",
+    "scripts/build_evidence.py": "f1b27a4d30d2d4abb6a6598eaae3a6e5a187e8d7ea631b720969f31a7d80561f",
+    "scripts/search.py": "22b0fc7a51b25b860270cddb4fc7f573c0a698cf7a94c06366bcfee3b2b010cd"
+  },
+  "anncheng-ai-career-radar": {
+    "SKILL.md": "e543ba01ad6ebf3a26ea1997bca4d2f3ae4c20fd6294509dc150b1e73f65504f",
+    "agents/openai.yaml": "3f0f0eec43e2ab839d1ae0d450692d185b6ee9288627f346a5a3cecd8be8a1a0",
+    "assets/example-case.json": "d62a65b7e06a71ac15d31ad663d39b2ed338fcd30a74260493839041d89b2cfa",
+    "assets/waic-2026.json": "5d57d188090b909ba7edbf662f29ff42c8a4ece990bf76d028ccecbe5f8619e0",
+    "references/application.md": "b06f4c7f7f26a34087c8d89a8078ae00aa71865aaef30cdea00e322ca5df516e",
+    "references/handoff.md": "3f6e2d5f7dfd93200c71df496abc8fd1df53370323d7a40fb6bc416d015ae758",
+    "references/radar.md": "e47d86896a5c5e6d43f5f586cbcbb35bec392daa771b95bc3f9616f0071b83a5",
+    "references/waic.md": "5d4cc782ec86aaa16c74257530e00d52c436f9883bd014dee0a6dbeb2722ee8f",
+    "scripts/check_chain.py": "4cb0c2f50f65fce1f583e38f878f4ca53c20746b2f5cd12b05dc1ff19e7b5f23",
+    "scripts/radar.py": "4f82b6d214aaf425e42702c12db00f030ef6da1d974a4b6a77fb246de0d3976d"
+  }
+}
